@@ -4,16 +4,16 @@ Nette palette je rozšíření pro Nette Framework které umožňuje jednoduchuc
 Palette u obrázků například umožňuje: změny rozměrů, vkládání vodoznaků, pokročilé transformace, nastavení průhlednosti a množství dalších efektních filtrů a funkcí.
 
 ## Instalace a integrace do Nette
-Nejdříve Palette naistalujeme do projektu nejlépe pomocí [composeru](https://getcomposer.org/).
+#### 1. Nejdříve Palette naistalujeme do projektu nejlépe pomocí [composeru](https://getcomposer.org/).
 
     php composer.phar require pavlista/nette-palette
 
-Po té v Nette do **config.neon** zaregistrujeme rozšíření.
+#### 2. Po té v Nette do config.neon zaregistrujeme rozšíření.
 
     extensions:
         palette: NettePalette\PaletteExtension
 
-Do **config.neon** také přidáme sekci s nastavením rozšíření a správně ji vyplníme.
+#### 3. Do config.neon také přidáme sekci s nastavením rozšíření a správně ji vyplníme.
 
     palette:
         path: 'files/thumbs/'
@@ -23,6 +23,13 @@ Do **config.neon** také přidáme sekci s nastavením rozšíření a správně
 - **path:** Je relativní nebo absolutní cesta ke složce do které se mají vygenerované miniatury a obrázky ukládat. Tato složka musí existovat a musí být do ní možné zapisovat!
 - **url:** Absolutní url adresa s lomítkem na konci na které je složka s miniatury veřejně dostupná.
 - **basepath:** Absolutní cesta k document rootu webu. Tento parametr je nepovinný.
+
+#### 4.  A na konec do routovacích pravidel aplikace přidat na první místo toto pravidlo:
+
+    $router[] = new Route('files/thumbs/<path .+>', 'Palette:Palette:image');
+
+Kde **files/thumbs/** je relativní veřejná url adresa ke složce miniatur.
+Díky tomuto je možné aby Palette generovala miniatury obrázků vždy on demand.
 
 ## Použití v nette
 V Nette je služba palette dostupná pod názvem **@palette.service**.

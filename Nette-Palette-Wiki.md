@@ -27,8 +27,16 @@ Do **config.neon** také přidáme sekci s nastavením rozšíření a správně
 ## Použití v nette
 V Nette je služba palette dostupná pod názvem **@palette.service**.
 
-V Latte lze generovat miniatury a různé verze obrázků pomocí filtru palette na jehož vstupu musí být vždy cestak k souboru obrázku (ne url adresa). Např.:
+V Latte lze generovat miniatury a různé verze obrázků pomocí filtru palette na jehož vstupu musí být vždy cesta k souboru obrázku (ne url adresa) a palette query. Např.:
 
-    <img src="{$image|palette:'200&Enhance&Border;6;6;green&Rotate;100'}" />
+    <img src="{$image|palette:'Resize;100;150&Border;2;2;black'}" />
+
+Tento kód vygeneruje z obrázku miniaturu obrázku o rozměrech 100 x 150px s 2px černým rámečkem okolo.
+Seznam všech možných filtrů a effektů včetně používání samotného Palette naleznete na [Githubu Palette](https://github.com/MichaelPavlista/palette)
+
+## Důležité odkazy
+- [Github Palette](https://github.com/MichaelPavlista/palette)
+- [Github Nette Palette](https://github.com/MichaelPavlista/nette-palette)
+- [Dokumentace Palette a jejích filtrů](http://www.pavlista.cz/palette/)
 
     
